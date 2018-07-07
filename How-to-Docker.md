@@ -146,7 +146,7 @@ _Explanation_
 
 > `--rm` — Automatically remove the container when it exits.
 
-9. From the shell of a debian container, install via the container’s package manager everything you need to compile C source code and push it onto a git repo (of course, make sure before that the package manager and the packages already in the container are updated). For this exercise, you should only specify the commands to be run directly in the container.
+### 9. From the shell of a debian container, install via the container’s package manager everything you need to compile C source code and push it onto a git repo (of course, make sure before that the package manager and the packages already in the container are updated). For this exercise, you should only specify the commands to be run directly in the container.
 
 **Answer**
 
@@ -197,6 +197,18 @@ _Explanation_
 
 > `/var/lib/mysql` is the default directory where MySQL container writes its files.
 
+[mysql | Docker Documentation](https://docs.docker.com/samples/library/mysql/#mysql_root_password):
+
+> ```
+> MYSQL_ROOT_PASSWORD
+> ```
+> This variable is mandatory and specifies the password that will be set for the MySQL root superuser account.
+
+> ```
+> MYSQL_DATABASE
+> ```
+> This variable is optional and allows you to specify the name of a database to be created on image startup. If a user/password was supplied (see below) then that user will be granted superuser access (corresponding to GRANT ALL) to this database.
+
 ### 13. Print the environment variables of the `spawning-pool` container in one command, to be sure that you have configured your container properly.
 
 **Answer**
@@ -207,9 +219,12 @@ _Explanation_
 
 **Answer**
 
+`docker run -d --name lair -p 8080:80 --link=spawning-pool -e WORDPRESS_DB_HOST=spawning-pool -e WORDPRESS_DB_PASSWORD=Kerrigan wordpress`
 
+`docker run -d --name lair -p 8080:80 --link spawning-pool:mysql wordpress`
 
 ### 15. Launch a `phpmyadmin` container as a background task. It should be named `roach-warden`, its 80 port should be bound to the 8081 port of the virtual machine and it should be able to explore the database stored in the `spawning-pool` container.
 
 **Answer**
 
+`docker run --name roach-warden  -d --link spawning-pool:db -p 8081:80 phpmyadmin/phpmyadmin`
