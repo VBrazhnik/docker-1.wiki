@@ -185,7 +185,7 @@ _Explanation_
 
 **Answer**
 
-`docker run -d --name spawning-pool --restart=on-failure:21 -e MYSQL_ROOT_PASSWORD=Kerrigan -e MYSQL_DATABASE=zerglings -v hatchery:/var/lib/mysql mysql`
+`docker run -d --name spawning-pool --restart=on-failure:21 -e MYSQL_ROOT_PASSWORD=Kerrigan -e MYSQL_DATABASE=zerglings -v hatchery:/var/lib/mysql mysql --default-authentication-plugin=mysql_native_password`
 
 _Explanation_
 
@@ -209,6 +209,17 @@ _Explanation_
 > ```
 > This variable is optional and allows you to specify the name of a database to be created on image startup. If a user/password was supplied (see below) then that user will be granted superuser access (corresponding to GRANT ALL) to this database.
 
+[Wordpress latest does not works with mysql latest container](https://github.com/docker-library/wordpress/issues/313):
+
+> MySQL 8 changed the password authentication method. You're looking for the mysql_native_password plugin
+[https://dev.mysql.com/doc/refman/8.0/en/native-pluggable-authentication.html](https://dev.mysql.com/doc/refman/8.0/en/native-pluggable-authentication.html)
+
+>Or you could use mysql 5.7
+
+**Alternative answer**
+
+`docker run -d --name spawning-pool --restart=on-failure:21 -e MYSQL_ROOT_PASSWORD=Kerrigan -e MYSQL_DATABASE=zerglings -v hatchery:/var/lib/mysql mysql:5.7`
+
 ### 13. Print the environment variables of the `spawning-pool` container in one command, to be sure that you have configured your container properly.
 
 **Answer**
@@ -219,8 +230,6 @@ _Explanation_
 
 **Answer**
 
-`docker run -d --name lair -p 8080:80 --link=spawning-pool -e WORDPRESS_DB_HOST=spawning-pool -e WORDPRESS_DB_PASSWORD=Kerrigan wordpress`
-
 `docker run -d --name lair -p 8080:80 --link spawning-pool:mysql wordpress`
 
 ### 15. Launch a `phpmyadmin` container as a background task. It should be named `roach-warden`, its 80 port should be bound to the 8081 port of the virtual machine and it should be able to explore the database stored in the `spawning-pool` container.
@@ -228,3 +237,87 @@ _Explanation_
 **Answer**
 
 `docker run --name roach-warden  -d --link spawning-pool:db -p 8081:80 phpmyadmin/phpmyadmin`
+
+### 16. Look up the `spawning-pool` container’s logs in real time without running its shell.
+
+**Answer**
+
+`docker logs spawning-pool`
+
+### 17. Display all the currently active containers on the `Char` virtual machine.
+
+**Answer**
+
+`docker ps`
+
+### 18. Relaunch the `overlord` container.
+
+**Answer**
+
+`docker restart overlord`
+
+### 19. Launch a container name `Abathur`. It will be a `Python` container, 2-slim version, its /root folder will be bound to a HOME folder on your host, and its 3000 port will be bound to the 3000 port of your virtual machine. You will personalize this container so that you can use the `Flask` micro-framework in its latest version. You will make sure that an html page displaying "Hello World" with `<h1>` tags can be served by `Flask`. You will test that your container is properly set up by accessing, via curl or a web browser, the IP address of your virtual machine on the 3000 port. You will also list all the necessary commands in your repository.
+
+
+
+### 20. Create a local swarm, the `Char` virtual machine should be its manager.
+
+`docker swarm init --advertise-addr 192.168.99.100`
+
+### 21. Create another virtual machine with `docker-machine` using the `virtualbox` driver, and name it `Aiur`.
+
+`docker-machine create --driver virtualbox Aiur`
+
+### 22. Turn `Aiur` into a slave of the local swarm in which `Char` is leader (the command to take control of `Aiur` is not requested).
+
+**Answer**
+
+`docker swarm join --token SWMTKN-1-4pot2tnaoqpd2aa2v6p2lsfc05r4419crclo98pfhq1a8cmj4a-4iztp020l8ts12f4rcl3rscnf 192.168.99.100:2377`
+
+[Join nodes to a swarm | Docker Documentation](https://docs.docker.com/engine/swarm/join-nodes/#join-as-a-worker-node)
+
+### 23. Create an overlay-type internal network that you will name `overmind`.
+
+`docker network create -d overlay overmind`
+
+### 24. Launch a `rabbitmq` SERVICE that will be named `orbital-command`. You should define a specific user and password for the RabbitMQ service, they can be whatever you want. This service will be on the overmind network.
+
+`docker service create -d --network overmind --name orbital-command -e RABBITMQ_DEFAULT_USER=root -e RABBITMQ_DEFAULT_PASS=root rabbitmq`
+
+### 25. List all the services of the local swarm.
+
+`docker service ls`
+
+### 26. Launch a `42school/engineering-bay` service in two replicas and make sure that the service works properly (see the documentation provided at hub.docker.com). This service will be named `engineering-bay` and will be on the `overmind` network.
+
+`docker service create -d --network overmind --name engineering-bay --replicas 2 -e OC_USERNAME=orbital-command -e OC_PASSWD=orbital-command 42school/engineering-bay`
+
+### 27. Get the real-time logs of one the tasks of the `engineering-bay` service.
+
+
+
+### 28. ... Damn it, a group of zergs is attacking `orbital-command`, and shutting down the `engineering-bay` service won’t help at all... You must send a troup of Marines to eliminate the intruders. Launch a `42school/marine-squad` in two replicas, and make sure that the service works properly (see the documentation provided at hub.docker.com). This service will be named... `marines` and will be on the `overmind` network.
+
+`docker service create -d --network overmind --name marines --replicas 2 -e OC_USERNAME=orbital-command -e OC_PASSWD=orbital-command 42school/marine-squad`
+
+### 29. Display all the tasks of the `marines` service.
+
+`docker service ps marines`
+
+### 30. Increase the number of copies of the `marines` service up to twenty, because there’s never enough Marines to eliminate Zergs. (Remember to take a look at the tasks and logs of the service, you’ll see, it’s fun.)
+
+`docker service scale marines=20`
+
+### 31. Force quit and delete all the services on the local swarm, in one command.
+
+`docker service rm $(docker service ls -q)`
+
+### 32. Force quit and delete all the containers (whatever their status), in one command.
+
+`docker rm $(docker ps -a -q)`
+
+### 33. Delete all the container images stored on the `Char` virtual machine, in one command as well.
+
+`docker rmi $(docker images -a -q)`
+
+### 34. Delete the `Aiur` virtual machine without using `rm -rf`.
