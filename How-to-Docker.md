@@ -298,7 +298,17 @@ _Explanation_
 
 **Answer**
 
-`docker logs spawning-pool`
+`docker logs -f spawning-pool`
+
+_Explanation_
+
+[How do I view real time logging of Docker containers?](https://success.docker.com/article/view-realtime-container-logging):
+
+> To view the logs of a Docker container in real time, use the following command:
+> ```
+> docker logs -f <CONTAINER>
+> ```
+> The `-f` or `--follow` option will show live log output.
 
 ### 17. Display all the currently active containers on the `Char` virtual machine.
 
@@ -312,15 +322,73 @@ _Explanation_
 
 `docker restart overlord`
 
+_Explanation_
+
+`docker`:
+
+> `restart` — Restart one or more containers.
+
 ### 19. Launch a container name `Abathur`. It will be a `Python` container, 2-slim version, its /root folder will be bound to a HOME folder on your host, and its 3000 port will be bound to the 3000 port of your virtual machine. You will personalize this container so that you can use the `Flask` micro-framework in its latest version. You will make sure that an html page displaying "Hello World" with `<h1>` tags can be served by `Flask`. You will test that your container is properly set up by accessing, via curl or a web browser, the IP address of your virtual machine on the 3000 port. You will also list all the necessary commands in your repository.
 
+**Answer**
 
+```
+docker run --name Abathur -v ~/:/root -p 3000:3000 -dit python:2-slim
+docker exec Abathur pip install Flask
+echo 'from flask import Flask\napp = Flask(__name__)\n@app.route("/")\ndef hello_world():\n\treturn "<h1>Hello, World!</h1>"' > ~/app.py
+chmod 777 ~/app.py
+docker exec -e FLASK_APP=/root/app.py Abathur flask run --host=0.0.0.0 --port 3000
+```
+
+_Explanation_
+
+[docker exec | Docker Documentation](https://docs.docker.com/engine/reference/commandline/exec/):
+
+> The `docker exec` command runs a new command in a running container.
+
+> `--env` , `-e` — Set environment variables.
+
+[Quickstart — Flask 1.0.2 documentation](http://flask.pocoo.org/docs/1.0/quickstart/):
+
+> ### A Minimal Application
+> A minimal Flask application looks something like this:
+> ```
+> from flask import Flask
+> app = Flask(__name__)
+> 
+> @app.route('/')
+> def hello_world():
+>     return 'Hello, World!'
+> ```
+
+> To run the application you can either use the flask command or python’s `-m` switch with Flask. Before you can do that you need to tell your terminal the application to work with by exporting the `FLASK_APP` environment variable:
+> ```
+> $ export FLASK_APP=hello.py
+> $ flask run
+>  * Running on http://127.0.0.1:5000/
+
+_How to check result?_
+
+`curl $(docker-machine ip Char):3000`
 
 ### 20. Create a local swarm, the `Char` virtual machine should be its manager.
 
-`docker swarm init --advertise-addr 192.168.99.100`
+**Answer**
+
+`docker swarm init --advertise-addr $(docker-machine ip Char)`
+
+_Explanation_
+
+[Create a swarm | Docker Documentation](https://docs.docker.com/engine/swarm/swarm-tutorial/create-swarm/):
+
+> Run the following command to create a new swarm:
+> ```
+> docker swarm init --advertise-addr <MANAGER-IP>
+> ```
 
 ### 21. Create another virtual machine with `docker-machine` using the `virtualbox` driver, and name it `Aiur`.
+
+**Answer**
 
 `docker-machine create --driver virtualbox Aiur`
 
@@ -328,7 +396,7 @@ _Explanation_
 
 **Answer**
 
-`docker swarm join --token SWMTKN-1-4pot2tnaoqpd2aa2v6p2lsfc05r4419crclo98pfhq1a8cmj4a-4iztp020l8ts12f4rcl3rscnf 192.168.99.100:2377`
+`docker-machine ssh Aiur "docker swarm join --token $(docker swarm join-token worker -q) $(docker-machine ip Char):2377"`
 
 [Join nodes to a swarm | Docker Documentation](https://docs.docker.com/engine/swarm/join-nodes/#join-as-a-worker-node)
 
