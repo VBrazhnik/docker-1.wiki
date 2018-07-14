@@ -398,19 +398,88 @@ _Explanation_
 
 `docker-machine ssh Aiur "docker swarm join --token $(docker swarm join-token worker -q) $(docker-machine ip Char):2377"`
 
-[Join nodes to a swarm | Docker Documentation](https://docs.docker.com/engine/swarm/join-nodes/#join-as-a-worker-node)
+_Explanation_
+
+[docker-machine ssh | Docker Documentation](https://docs.docker.com/engine/swarm/join-nodes/):
+
+> Log into or run a command on a machine using SSH.
+> 
+> To login, just run `docker-machine ssh machinename`.
+
+[Join nodes to a swarm | Docker Documentation](https://docs.docker.com/engine/swarm/join-nodes/#join-as-a-worker-node):
+
+> ### Join as a worker node
+> To retrieve the join command including the join token for worker nodes, run the following command on a manager node:
+> ```
+> $ docker swarm join-token worker
+>
+> To add a worker to this swarm, run the following command:
+> 
+>     docker swarm join \
+>     --token SWMTKN-1-49nj1cmql0jkz5s954yi3oex3nedyz0fb0xx14ie39trti4wxv-8vxv8rssmk743ojnwacrr2e7c \
+>     192.168.99.100:2377
+> ```
+> Run the command from the output on the worker to join the swarm:
+> ```
+> $ docker swarm join \
+>   --token SWMTKN-1-49nj1cmql0jkz5s954yi3oex3nedyz0fb0xx14ie39trti4wxv-8vxv8rssmk743ojnwacrr2e7c \
+>   192.168.99.100:2377
+>
+> This node joined a swarm as a worker.
+> ```
+
+[docker swarm join-token | Docker Documentation](https://docs.docker.com/engine/reference/commandline/swarm_join-token/):
+
+> `--quiet`, `-q` — Only display token.
 
 ### 23. Create an overlay-type internal network that you will name `overmind`.
 
+**Answer**
+
 `docker network create -d overlay overmind`
 
-### 24. Launch a `rabbitmq` SERVICE that will be named `orbital-command`. You should define a specific user and password for the RabbitMQ service, they can be whatever you want. This service will be on the overmind network.
+_Explanation_
+
+> `-d`, `--driver string` — Driver to manage the Network (default "bridge").
+
+### 24. Launch a `rabbitmq` SERVICE that will be named `orbital-command`. You should define a specific user and password for the RabbitMQ service, they can be whatever you want. This service will be on the `overmind` network.
+
+**Answer**
 
 `docker service create -d --network overmind --name orbital-command -e RABBITMQ_DEFAULT_USER=root -e RABBITMQ_DEFAULT_PASS=root rabbitmq`
 
+_Explanation_
+
+[library/rabbitmq | Docker Hub](https://hub.docker.com/_/rabbitmq/):
+
+> ### Setting default user and password
+> If you wish to change the default username and password of `guest` / `guest`, you can do so with the `RABBITMQ_DEFAULT_USER` and `RABBITMQ_DEFAULT_PASS` environmental variables:
+> ```
+> $ docker run -d --hostname my-rabbit --name some-rabbit -e RABBITMQ_DEFAULT_USER=user -e RABBITMQ_DEFAULT_PASS=password rabbitmq:3-management
+> ```
+
+`docker service create --help`:
+
+> `-d`, `--detach` — Exit immediately instead of waiting for the service to converge (default true).
+
+If I didn't use `-d` flag, I get the following output:
+
+> ```
+> Since --detach=false was not specified, tasks will be created in the background.
+> In a future release, --detach=false will become the default.
+> ```
+
 ### 25. List all the services of the local swarm.
 
+**Answer**
+
 `docker service ls`
+
+_Explanation_
+
+`docker service`:
+
+> `ls` — List services.
 
 ### 26. Launch a `42school/engineering-bay` service in two replicas and make sure that the service works properly (see the documentation provided at hub.docker.com). This service will be named `engineering-bay` and will be on the `overmind` network.
 
