@@ -16,6 +16,12 @@ _Explanation_
 >$ docker-machine create --driver virtualbox dev
 >```
 
+_How to check result?_
+
+`docker-machine`:
+
+> `ls` — List machines.
+
 ### 02. Get the IP address of the `Char` virtual machine.
 
 **Answer**
@@ -55,6 +61,17 @@ _Explanation_
 > # eval $(docker-machine env Char)
 > ```
 
+_How to check result?_
+
+`docker-machine ls` command output:
+
+> ```
+> NAME   ACTIVE   DRIVER       STATE     URL                         SWARM   DOCKER        ERRORS
+> Char   *        virtualbox   Running   tcp://192.168.99.100:2376           v18.05.0-ce   
+> ```
+
+Now the `ACTIVE` column of `Char` has `*` instead of `-`.
+
 ### 04. Get the `hello-world` container from the Docker Hub, where it’s available.
 
 **Answer**
@@ -72,6 +89,12 @@ _Explanation_
 > ```
 > docker pull rocker/verse
 > ```
+
+_How to check result?_
+
+`docker image`:
+
+> `ls` — List images.
 
 ### 05. Launch the `hello-world` container, and make sure that it prints its welcome message, then leaves it.
 
@@ -146,16 +169,38 @@ _Explanation_
 
 > `--rm` — Automatically remove the container when it exits.
 
+[Starting a Shell in the Docker Alpine Container](https://stackoverflow.com/a/43564198):
+
+> Usually, an Alpine Linux image doesn't contain `bash`, Instead you can use `/bin/ash`, `/bin/sh`, `ash` or only `sh`.
+
 ### 9. From the shell of a debian container, install via the container’s package manager everything you need to compile C source code and push it onto a git repo (of course, make sure before that the package manager and the packages already in the container are updated). For this exercise, you should only specify the commands to be run directly in the container.
 
 **Answer**
 
 ```
-apt-get update
-apt-get upgrade
+apt-get update -y
+apt-get upgrade -y
 apt-get install -y build-essential
-apt-get install -y git-core
+apt-get install -y git
 ```
+
+_Explanation_
+
+Start Debian container:
+
+> `docker run -ti --rm debian`
+
+[InstallingCompilers](https://help.ubuntu.com/community/InstallingCompilers):
+
+> build-essential contains a list of packages which are essential for building Ubuntu packages including gcc compiler, make and other required tools.
+
+[Download for Linux and Unix | Git](https://git-scm.com/download/linux):
+
+> ### Debian/Ubuntu
+> For the latest stable version for your release of Debian/Ubuntu
+> ```
+> # apt-get install git
+> ```
 
 ### 10. Create a volume named `hatchery`.
 
@@ -169,6 +214,12 @@ _Explanation_
 
 > `--name` — Specify volume name.
 
+_How to check result?_
+
+`docker volume`:
+
+> `ls` — List volumes.
+
 ### 11. List all the Docker volumes created on the machine. Remember. VOLUMES.
 
 **Answer**
@@ -177,7 +228,7 @@ _Explanation_
 
 _Explanation_
 
-`docker volume --help`:
+`docker volume`:
 
 > `ls` — List volumes.
 
@@ -185,7 +236,7 @@ _Explanation_
 
 **Answer**
 
-`docker run -d --name spawning-pool --restart=on-failure:21 -e MYSQL_ROOT_PASSWORD=Kerrigan -e MYSQL_DATABASE=zerglings -v hatchery:/var/lib/mysql mysql --default-authentication-plugin=mysql_native_password`
+`docker run -d --name spawning-pool --restart=on-failure:10 -e MYSQL_ROOT_PASSWORD=Kerrigan -e MYSQL_DATABASE=zerglings -v hatchery:/var/lib/mysql mysql --default-authentication-plugin=mysql_native_password`
 
 _Explanation_
 
@@ -218,7 +269,7 @@ _Explanation_
 
 **Alternative answer**
 
-`docker run -d --name spawning-pool --restart=on-failure:21 -e MYSQL_ROOT_PASSWORD=Kerrigan -e MYSQL_DATABASE=zerglings -v hatchery:/var/lib/mysql mysql:5.7`
+`docker run -d --name spawning-pool --restart=on-failure:10 -e MYSQL_ROOT_PASSWORD=Kerrigan -e MYSQL_DATABASE=zerglings -v hatchery:/var/lib/mysql mysql:5.7`
 
 ### 13. Print the environment variables of the `spawning-pool` container in one command, to be sure that you have configured your container properly.
 
@@ -231,6 +282,11 @@ _Explanation_
 **Answer**
 
 `docker run -d --name lair -p 8080:80 --link spawning-pool:mysql wordpress`
+
+_Explanation_
+
+> ### Communication across links
+> Links allow containers to discover each other and securely transfer information about one container to another container. When you set up a link, you create a conduit between a source container and a recipient container. The recipient can then access select data about the source. To create a link, you use the `--link` flag.
 
 ### 15. Launch a `phpmyadmin` container as a background task. It should be named `roach-warden`, its 80 port should be bound to the 8081 port of the virtual machine and it should be able to explore the database stored in the `spawning-pool` container.
 
