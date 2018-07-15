@@ -597,6 +597,14 @@ _Explanation_
 ```
 docker service logs -f $(docker service ps engineering-bay -f "name=engineering-bay.1" -q)
 ```
+_Explanation_
+
+[docker service ps | Docker Documentation](https://docs.docker.com/engine/reference/commandline/service_ps/):
+
+> The name filter matches on task names.
+> ```
+> $ docker service ps -f "name=redis.1" redis
+> ```
 
 ### 28. ... Damn it, a group of zergs is attacking `orbital-command`, and shutting down the `engineering-bay` service won’t help at all... You must send a troup of Marines to eliminate the intruders. Launch a `42school/marine-squad` in two replicas, and make sure that the service works properly (see the documentation provided at hub.docker.com). This service will be named... `marines` and will be on the `overmind` network.
 
@@ -619,9 +627,17 @@ _Explanation_
 
 ### 29. Display all the tasks of the `marines` service.
 
+**Answer**
+
 ```
 docker service ps marines
 ```
+
+_Explanation_
+
+`docker service`:
+
+> `ps` — List the tasks of one or more services.
 
 ### 30. Increase the number of copies of the `marines` service up to twenty, because there’s never enough Marines to eliminate Zergs. (Remember to take a look at the tasks and logs of the service, you’ll see, it’s fun.)
 
@@ -631,6 +647,21 @@ docker service ps marines
 docker service scale -d marines=20
 ```
 
+_Explanation_
+
+`docker service`:
+
+> `scale` — Scale one or multiple replicated services.
+
+[docker service scale | Docker Documentation](https://docs.docker.com/engine/reference/commandline/service_scale/):
+
+> ### Usage
+> ```
+> docker service scale SERVICE=REPLICAS [SERVICE=REPLICAS...]
+> ```
+
+> `--detach` , `-d` — Exit immediately instead of waiting for the service to converge.
+
 ### 31. Force quit and delete all the services on the local swarm, in one command.
 
 **Answer**
@@ -638,6 +669,12 @@ docker service scale -d marines=20
 ```
 docker service rm $(docker service ls -q)
 ```
+
+_Explanation_
+
+`docker service`:
+
+> `rm` — Remove one or more services.
 
 ### 32. Force quit and delete all the containers (whatever their status), in one command.
 
@@ -647,6 +684,16 @@ docker service rm $(docker service ls -q)
 docker rm -f $(docker ps -a -q)
 ```
 
+_Explanation_
+
+`docker`:
+
+> `rm` — Remove one or more containers.
+
+`docker rm --help`:
+
+> `-f`, `--force` — Force the removal of a running container (uses SIGKILL).
+
 ### 33. Delete all the container images stored on the `Char` virtual machine, in one command as well.
 
 **Answer**
@@ -655,6 +702,12 @@ docker rm -f $(docker ps -a -q)
 docker rmi $(docker images -a -q)
 ```
 
+_Explanation_
+
+`docker`:
+
+> `rmi` — Remove one or more images.
+
 ### 34. Delete the `Aiur` virtual machine without using `rm -rf`.
 
 **Answer**
@@ -662,3 +715,14 @@ docker rmi $(docker images -a -q)
 ```
 docker-machine rm -y Aiur
 ```
+
+_Explanation_
+
+`docker-machine`:
+
+> `rm` — Remove a machine.
+
+`docker-machine rm --help`:
+
+> `-y` — Assumes automatic yes to proceed with remove, without prompting further user confirmation.
+
