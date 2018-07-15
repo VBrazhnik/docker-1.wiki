@@ -2,7 +2,9 @@
 
 **Answer**
 
-`docker-machine create --driver virtualbox Char`
+```
+docker-machine create --driver virtualbox Char
+```
 
 _Explanation_
 
@@ -16,7 +18,12 @@ _Explanation_
 >$ docker-machine create --driver virtualbox dev
 >```
 
-_How to check result?_
+**How to check result?**
+
+```
+docker-machine ls
+```
+_Explanation_
 
 `docker-machine`:
 
@@ -26,7 +33,9 @@ _How to check result?_
 
 **Answer**
 
-`docker-machine ip Char`
+```
+docker-machine ip Char
+```
 
 _Explanation_
 
@@ -46,7 +55,9 @@ _Explanation_
 
 **Answer**
 
-`eval $(docker-machine env Char)`
+```
+eval $(docker-machine env Char)
+```
 
 _Explanation_
 
@@ -61,7 +72,7 @@ _Explanation_
 > # eval $(docker-machine env Char)
 > ```
 
-_How to check result?_
+**How to check result?**
 
 `docker-machine ls` command output:
 
@@ -76,7 +87,9 @@ Now the `ACTIVE` column of `Char` has `*` instead of `-`.
 
 **Answer**
 
-`docker pull hello-world`
+```
+docker pull hello-world
+```
 
 _Explanation_
 
@@ -90,7 +103,13 @@ _Explanation_
 > docker pull rocker/verse
 > ```
 
-_How to check result?_
+**How to check result?**
+
+```
+docker image ls
+```
+
+_Explanation_
 
 `docker image`:
 
@@ -100,13 +119,17 @@ _How to check result?_
 
 **Answer**
 
-`docker run hello-world`
+```
+docker run hello-world
+```
 
 ### 06. Launch an `nginx` container, available on Docker Hub, as a background task. It should be named `overlord`, be able to restart on its own, and have its 80 port attached to the 5000 port of `Char`. You can check that your container functions properly by visiting `http://<ip-de-char>:5000` on your web browser.
 
 **Answer**
 
-`docker run -d -p 5000:80 --name overlord --restart=always nginx`
+```
+docker run -d -p 5000:80 --name overlord --restart=always nginx
+```
 
 _Explanation_
 
@@ -139,7 +162,9 @@ _Explanation_
 
 **Answer**
 
-`docker inspect -f '{{.NetworkSettings.IPAddress}}' overlord`
+```
+docker inspect -f '{{.NetworkSettings.IPAddress}}' overlord
+```
 
 _Explanation_
 
@@ -157,7 +182,9 @@ _Explanation_
 
 ### 08. Launch a shell from an `alpine` container, and make sure that you can interact directly with the container via your terminal, and that the container deletes itself once the shell’s execution is done.
 
-`docker run -it --rm alpine /bin/sh`
+```
+docker run -it --rm alpine /bin/sh
+```
 
 _Explanation_
 
@@ -206,7 +233,9 @@ Start Debian container:
 
 **Answer**
 
-`docker volume create --name hatchery`
+```
+docker volume create --name hatchery
+```
 
 _Explanation_
 
@@ -214,7 +243,13 @@ _Explanation_
 
 > `--name` — Specify volume name.
 
-_How to check result?_
+**How to check result?**
+
+```
+docker volume ls
+```
+
+_Explanation_
 
 `docker volume`:
 
@@ -224,7 +259,9 @@ _How to check result?_
 
 **Answer**
 
-`docker volume ls`
+```
+docker volume ls
+```
 
 _Explanation_
 
@@ -236,7 +273,9 @@ _Explanation_
 
 **Answer**
 
-`docker run -d --name spawning-pool --restart=on-failure:10 -e MYSQL_ROOT_PASSWORD=Kerrigan -e MYSQL_DATABASE=zerglings -v hatchery:/var/lib/mysql mysql --default-authentication-plugin=mysql_native_password`
+```
+docker run -d --name spawning-pool --restart=on-failure:10 -e MYSQL_ROOT_PASSWORD=Kerrigan -e MYSQL_DATABASE=zerglings -v hatchery:/var/lib/mysql mysql --default-authentication-plugin=mysql_native_password
+```
 
 _Explanation_
 
@@ -269,21 +308,29 @@ _Explanation_
 
 **Alternative answer**
 
-`docker run -d --name spawning-pool --restart=on-failure:10 -e MYSQL_ROOT_PASSWORD=Kerrigan -e MYSQL_DATABASE=zerglings -v hatchery:/var/lib/mysql mysql:5.7`
+```
+docker run -d --name spawning-pool --restart=on-failure:10 -e MYSQL_ROOT_PASSWORD=Kerrigan -e MYSQL_DATABASE=zerglings -v hatchery:/var/lib/mysql mysql:5.7
+```
 
 ### 13. Print the environment variables of the `spawning-pool` container in one command, to be sure that you have configured your container properly.
 
 **Answer**
 
-`docker inspect -f '{{.Config.Env}}' spawning-pool`
+```
+docker inspect -f '{{.Config.Env}}' spawning-pool
+```
 
 ### 14. Launch a `wordpress` container as a background task, just for fun. The container should be named `lair`, its 80 port should be bound to the 8080 port of the virtual machine, and it should be able to use the `spawning-pool` container as a database service. You can try to access `lair` on your machine via a web browser, with the IP address of the virtual machine as a URL. Congratulations, you just deployed a functional Wordpress website in two commands!
 
 **Answer**
 
-`docker run -d --name lair -p 8080:80 --link spawning-pool:mysql wordpress`
+```
+docker run -d --name lair -p 8080:80 --link spawning-pool:mysql wordpress
+```
 
 _Explanation_
+
+[Legacy container links | Docker Documentation](https://docs.docker.com/network/links/):
 
 > ### Communication across links
 > Links allow containers to discover each other and securely transfer information about one container to another container. When you set up a link, you create a conduit between a source container and a recipient container. The recipient can then access select data about the source. To create a link, you use the `--link` flag.
@@ -292,13 +339,27 @@ _Explanation_
 
 **Answer**
 
-`docker run --name roach-warden  -d --link spawning-pool:db -p 8081:80 phpmyadmin/phpmyadmin`
+```
+docker run --name roach-warden  -d --link spawning-pool:db -p 8081:80 phpmyadmin/phpmyadmin
+```
+
+_Explanation_
+
+[Docker Tutorial : PhpMyAdmin and MySQL Server](http://omarghader.github.io/docker-tutorial-phpmyadmin-and-mysql-server/):
+
+> ### Running PhpMyAdmin container
+> Phpmyadmin must point to MySQL Server. So that we must link both containers by adding the option : `--link name-of-container:name-of-imag`.
+> ```
+> $ docker run --name myadmin -d --link mysql:db -p 8080:80 phpmyadmin/phpmyadmin
+> ```
 
 ### 16. Look up the `spawning-pool` container’s logs in real time without running its shell.
 
 **Answer**
 
-`docker logs -f spawning-pool`
+```
+docker logs -f spawning-pool
+```
 
 _Explanation_
 
@@ -314,13 +375,17 @@ _Explanation_
 
 **Answer**
 
-`docker ps`
+```
+docker ps
+```
 
 ### 18. Relaunch the `overlord` container.
 
 **Answer**
 
-`docker restart overlord`
+```
+docker restart overlord
+```
 
 _Explanation_
 
@@ -336,7 +401,6 @@ _Explanation_
 docker run --name Abathur -v ~/:/root -p 3000:3000 -dit python:2-slim
 docker exec Abathur pip install Flask
 echo 'from flask import Flask\napp = Flask(__name__)\n@app.route("/")\ndef hello_world():\n\treturn "<h1>Hello, World!</h1>"' > ~/app.py
-chmod 777 ~/app.py
 docker exec -e FLASK_APP=/root/app.py Abathur flask run --host=0.0.0.0 --port 3000
 ```
 
@@ -367,15 +431,19 @@ _Explanation_
 > $ flask run
 >  * Running on http://127.0.0.1:5000/
 
-_How to check result?_
+**How to check result?**
 
-`curl $(docker-machine ip Char):3000`
+```
+curl $(docker-machine ip Char):3000
+```
 
 ### 20. Create a local swarm, the `Char` virtual machine should be its manager.
 
 **Answer**
 
-`docker swarm init --advertise-addr $(docker-machine ip Char)`
+```
+docker swarm init --advertise-addr $(docker-machine ip Char)
+```
 
 _Explanation_
 
@@ -390,13 +458,17 @@ _Explanation_
 
 **Answer**
 
-`docker-machine create --driver virtualbox Aiur`
+```
+docker-machine create --driver virtualbox Aiur
+```
 
 ### 22. Turn `Aiur` into a slave of the local swarm in which `Char` is leader (the command to take control of `Aiur` is not requested).
 
 **Answer**
 
-`docker-machine ssh Aiur "docker swarm join --token $(docker swarm join-token worker -q) $(docker-machine ip Char):2377"`
+```
+docker-machine ssh Aiur "docker swarm join --token $(docker swarm join-token worker -q) $(docker-machine ip Char):2377"
+```
 
 _Explanation_
 
@@ -436,17 +508,33 @@ _Explanation_
 
 **Answer**
 
-`docker network create -d overlay overmind`
+```
+docker network create -d overlay overmind
+```
 
 _Explanation_
 
 > `-d`, `--driver string` — Driver to manage the Network (default "bridge").
 
+**How to check answer?**
+
+```
+docker network ls
+```
+
+_Explanation_
+
+`docker network`:
+
+> `ls` — List networks.
+
 ### 24. Launch a `rabbitmq` SERVICE that will be named `orbital-command`. You should define a specific user and password for the RabbitMQ service, they can be whatever you want. This service will be on the `overmind` network.
 
 **Answer**
 
-`docker service create -d --network overmind --name orbital-command -e RABBITMQ_DEFAULT_USER=root -e RABBITMQ_DEFAULT_PASS=root rabbitmq`
+```
+docker service create -d --network overmind --name orbital-command -e RABBITMQ_DEFAULT_USER=root -e RABBITMQ_DEFAULT_PASS=root rabbitmq
+```
 
 _Explanation_
 
@@ -473,7 +561,9 @@ If I didn't use `-d` flag, I get the following output:
 
 **Answer**
 
-`docker service ls`
+```
+docker service ls
+```
 
 _Explanation_
 
@@ -483,34 +573,92 @@ _Explanation_
 
 ### 26. Launch a `42school/engineering-bay` service in two replicas and make sure that the service works properly (see the documentation provided at hub.docker.com). This service will be named `engineering-bay` and will be on the `overmind` network.
 
-`docker service create -d --network overmind --name engineering-bay --replicas 2 -e OC_USERNAME=orbital-command -e OC_PASSWD=orbital-command 42school/engineering-bay`
+**Answer**
+
+```
+docker service create -d --network overmind --name engineering-bay --replicas 2 -e OC_USERNAME=root -e OC_PASSWD=root 42school/engineering-bay
+```
+
+_Explanation_
+
+[42school/engineering-bay](https://hub.docker.com/r/42school/engineering-bay/):
+
+> ### How to use
+> You must have an `orbital-command` running on your host or swarm, accessible with the same name into your network.
+> 
+> To connect to this `orbital-command`, you must set a
+> * `OC_USERNAME` : Username used to access to `orbital-command`
+> * `OC_PASSWD` : Password used to access to `orbital-command`
 
 ### 27. Get the real-time logs of one the tasks of the `engineering-bay` service.
 
+**Answer**
 
+```
+docker service logs -f $(docker service ps engineering-bay -f "name=engineering-bay.1" -q)
+```
 
 ### 28. ... Damn it, a group of zergs is attacking `orbital-command`, and shutting down the `engineering-bay` service won’t help at all... You must send a troup of Marines to eliminate the intruders. Launch a `42school/marine-squad` in two replicas, and make sure that the service works properly (see the documentation provided at hub.docker.com). This service will be named... `marines` and will be on the `overmind` network.
 
-`docker service create -d --network overmind --name marines --replicas 2 -e OC_USERNAME=orbital-command -e OC_PASSWD=orbital-command 42school/marine-squad`
+**Answer**
+
+```
+docker service create -d --network overmind --name marines --replicas 2 -e OC_USERNAME=root -e OC_PASSWD=root 42school/marine-squad
+```
+
+_Explanation_
+
+[42school/marine-squad]():
+
+> ### How to use
+> You must have an `orbital-command` running on your host or swarm, accessible with the same name into your network.
+>
+> To connect to this `orbital-command`, you must set a
+> * `OC_USERNAME` : Username used to access to `orbital-command`
+> * `OC_PASSWD` : Password used to access to `orbital-command`
 
 ### 29. Display all the tasks of the `marines` service.
 
-`docker service ps marines`
+```
+docker service ps marines
+```
 
 ### 30. Increase the number of copies of the `marines` service up to twenty, because there’s never enough Marines to eliminate Zergs. (Remember to take a look at the tasks and logs of the service, you’ll see, it’s fun.)
 
-`docker service scale marines=20`
+**Answer**
+
+```
+docker service scale -d marines=20
+```
 
 ### 31. Force quit and delete all the services on the local swarm, in one command.
 
-`docker service rm $(docker service ls -q)`
+**Answer**
+
+```
+docker service rm $(docker service ls -q)
+```
 
 ### 32. Force quit and delete all the containers (whatever their status), in one command.
 
-`docker rm $(docker ps -a -q)`
+**Answer**
+
+```
+docker rm -f $(docker ps -a -q)
+```
 
 ### 33. Delete all the container images stored on the `Char` virtual machine, in one command as well.
 
-`docker rmi $(docker images -a -q)`
+**Answer**
+
+```
+docker rmi $(docker images -a -q)
+```
 
 ### 34. Delete the `Aiur` virtual machine without using `rm -rf`.
+
+**Answer**
+
+```
+docker-machine rm -y Aiur
+```
