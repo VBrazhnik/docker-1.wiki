@@ -82,7 +82,18 @@ Your generic container should install, via a ruby container, all the necessary d
 **Answer**
 
 ```
+FROM ruby:2.2.2
 
+RUN apt-get update -y && mkdir -p /opt/app
+RUN gem install rails
+RUN apt-get install -y nodejs
+
+ONBUILD COPY app /opt/app
+ONBUILD WORKDIR /opt/app
+ONBUILD EXPOSE 3000
+ONBUILD RUN bundle install
+ONBUILD RUN rails db:migrate
+ONBUILD RUN rails db:seed
 ```
 
 ### Exercise 03: ... and bacon strips ... and bacon strips ...
@@ -99,17 +110,26 @@ Docker can be useful to test an application that’s still being developed witho
 **Answer**
 
 ```
-FROM debian
+FROM ubuntu:16.04
 
 MAINTAINER vbrazhni <vbrazhni@student.unit.ua>
 
 RUN apt-get update && \
     apt-get upgrade -y && \
-    apt-get install -y ca-certificates openssh-server curl postfix
+    apt-get install -y ca-certificates openssh-server wget postfix
 
-RUN curl -sS https://packages.gitlab.com/install/repositories/gitlab/gitlab-ce/script.deb.sh && sh script.deb.sh
+RUN wget https://packages.gitlab.com/install/repositories/gitlab/gitlab-ce/script.deb.sh && chmod 777 script.deb.sh && ./script.deb.sh && apt-get install -y gitlab-ce
 
-RUN EXTERNAL_URL="http://gitlab.example.com" apt-get install gitlab-ce
+RUN apt update && apt install -y tzdata && \
+  apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 EXPOSE 443 80 22
+
+ENTRYPOINT (/opt/gitlab/embedded/bin/runsvdir-start &) && gitlab-ctl reconfigure && tail -f /dev/null
+
+# How to build it?
+# docker build -t ex03 .
+
+# How to run it?
+# docker run -it --rm -p 8080:80 -p 8022:22 -p 8443:443 --privileged ex03
 ```
