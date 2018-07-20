@@ -207,8 +207,7 @@ _Explanation_
 ```
 apt-get update
 apt-get upgrade -y
-apt-get install -y build-essential
-apt-get install -y git
+apt-get install -y build-essential git
 ```
 
 _Explanation_
@@ -311,6 +310,8 @@ _Explanation_
 ```
 docker run -d --name spawning-pool --restart=on-failure:10 -e MYSQL_ROOT_PASSWORD=Kerrigan -e MYSQL_DATABASE=zerglings -v hatchery:/var/lib/mysql mysql:5.7
 ```
+
+If you want to try alternative answer (after checking main answer) you need to recreate volume `hatchery`. In another way you can get errors.
 
 ### 13. Print the environment variables of the `spawning-pool` container in one command, to be sure that you have configured your container properly.
 
@@ -436,6 +437,12 @@ _Explanation_
 ```
 curl $(docker-machine ip Char):3000
 ```
+
+_Explanation_
+
+`man curl`:
+
+> `curl`  is  a tool to transfer data from or to a server, using one of the supported protocols (DICT, FILE, FTP, FTPS, GOPHER, HTTP, HTTPS,  IMAP, IMAPS,  LDAP,  LDAPS,  POP3,  POP3S,  RTMP, RTSP, SCP, SFTP, SMB, SMBS, SMTP, SMTPS, TELNET and TFTP). The command is designed to work  without user interaction.
 
 ### 20. Create a local swarm, the `Char` virtual machine should be its manager.
 
@@ -661,6 +668,12 @@ _Explanation_
 > ```
 
 > `--detach` , `-d` — Exit immediately instead of waiting for the service to converge.
+
+**How to check logs?**
+
+```
+docker service logs -f $(docker service ps marines -f "name=marines.11" -q)
+```
 
 ### 31. Force quit and delete all the services on the local swarm, in one command.
 
