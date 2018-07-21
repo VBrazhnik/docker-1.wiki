@@ -148,3 +148,22 @@ ENTRYPOINT (/opt/gitlab/embedded/bin/runsvdir-start &) && gitlab-ctl reconfigure
 # How to run it?
 # docker run -it --rm -p 8080:80 -p 8022:22 -p 8443:443 --privileged ex03
 ```
+
+_Explanation_
+
+The following lines was added to fix [this issue](https://gitlab.com/gitlab-org/omnibus-gitlab/issues/2229):
+
+```
+RUN apt update && apt install -y tzdata && \
+  apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+```
+
+The following command was added to fix [this error](https://gitlab.com/gitlab-org/omnibus-gitlab/issues/430):
+
+```
+/opt/gitlab/embedded/bin/runsvdir-start &
+```
+
+If you doesn't add something like `tail -f /dev/null` as the last command, your gitlab will shut down. You need something to hang on your terminal.
+
+And the last one tip. If you will see `Whoops, GitLab is taking too much time to respond` page, just wait and sometimes reload the page. It is absolutely normal. After 5-10 minutes you will get a ready Gitlab.
