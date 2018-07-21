@@ -164,6 +164,6 @@ The following command was added to fix [this error](https://gitlab.com/gitlab-or
 /opt/gitlab/embedded/bin/runsvdir-start &
 ```
 
-If you doesn't add something like `tail -f /dev/null` as the last command, your gitlab will shut down. You need something to hang on your terminal.
+If you doesn't add something like `tail -f /dev/null` as the last command, your GitLab will shut down. You need something to hang on your terminal.
 
 And the last one tip. If you will see `Whoops, GitLab is taking too much time to respond` page, just wait and sometimes reload the page. It is absolutely normal. After 5-10 minutes you will get a ready Gitlab.
