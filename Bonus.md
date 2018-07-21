@@ -15,8 +15,22 @@ ENTRYPOINT /usr/games/fortune | /usr/games/cowsay | /usr/games/lolcat
 # docker build -t a00 .
 
 # How to run it?
-# docker run --rm -ti a00
+# docker run --rm -t a00
 ```
+
+_Explanation_
+
+[fortune](https://en.wikipedia.org/wiki/Fortune_(Unix)):
+
+> `fortune` is a program that displays a pseudorandom message from a database of quotations that first appeared in Version 7 Unix.
+
+[cowsay](https://en.wikipedia.org/wiki/Cowsay):
+
+> `cowsay` is a program that generates ASCII pictures of a cow with a message.
+
+[lolcat](https://github.com/busyloop/lolcat) produces rainbow of colors in terminal.
+
+Flag `-t` is important in `docker run --rm -t a00` command. Without this flag cow will get no color.
 
 ### 01: C environment
 
