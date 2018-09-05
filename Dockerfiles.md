@@ -95,9 +95,10 @@ Your generic container should install, via a ruby container, all the necessary d
 
 ```
 FROM ruby
-RUN apt-get update -y && apt-get install -y build-essential libpq-dev nodejs sqlite3
 
-ENV RAILS_ENV=production
+MAINTAINER vbrazhni <vbrazhni@student.unit.ua>
+
+RUN apt-get update -y && apt-get install -y build-essential libpq-dev nodejs sqlite3
 
 ONBUILD COPY app /opt/app
 ONBUILD WORKDIR /opt/app
@@ -110,6 +111,24 @@ ONBUILD RUN rake db:seed
 # How to build it?
 # docker build -t ft-rails:on-build .
 ```
+
+_Explanation_
+
+You have to create the following structure in folder of task:
+
+```
+ex02
+|-- Dockerfile // This Dockerfile is provided by task
+|-- app // Folder with Ruby on Rails application
+`-- ft-rails
+    `-- Dockerfile // Your Dockerfile
+```
+
+Your next steps:
+
+1. `docker build -t ft-rails:on-build .` — Build an image from your Dockerfile
+2. `docker build -t ex02 .` — Build an image from Dockerfile provided by task
+3. `docker run -it --rm -p 3000:3000 ex02` — Run created image
 
 ### Exercise 03: ... and bacon strips ... and bacon strips ...
 
