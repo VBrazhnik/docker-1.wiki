@@ -124,6 +124,8 @@ ex02
     `-- Dockerfile // Your Dockerfile
 ```
 
+I used [this Ruby on Rails app](https://bitbucket.org/railstutorial/sample_app_4th_ed.git) to test Dockerfile.
+
 Your next steps:
 
 1. `docker build -t ft-rails:on-build .` — Build an image from your Dockerfile
