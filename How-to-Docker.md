@@ -623,7 +623,7 @@ docker service create -d --network overmind --name marines --replicas 2 -e OC_US
 
 _Explanation_
 
-[42school/marine-squad]():
+[42school/marine-squad](https://hub.docker.com/r/42school/marine-squad):
 
 > ### How to use
 > You must have an `orbital-command` running on your host or swarm, accessible with the same name into your network.
